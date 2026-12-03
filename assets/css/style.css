@@ -183,7 +183,10 @@ h1 {
 
 .food-rain {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   display: flex;
   gap: 12px;
   padding: 0 12px;
@@ -193,8 +196,13 @@ h1 {
 .food-col { flex: 1; min-width: 0; }
 
 /* The track holds its photos several times over. Moving it down by exactly half
-   its height lands on an identical frame, so the loop restarts invisibly. */
-.food-track { animation: food-fall 160s linear infinite; }
+   its height lands on an identical frame, so the loop restarts invisibly.
+   Safari measures the track's height once, when the animation starts, so every
+   photo has width/height attributes in the HTML: the height is known before load. */
+.food-track {
+  animation: food-fall 160s linear infinite;
+  will-change: transform;
+}
 
 /* Stagger the columns so photos don't line up in rows. */
 .food-col:nth-child(2) .food-track { animation-delay: -40s; }
@@ -205,13 +213,18 @@ h1 {
 .food-track img {
   display: block;
   width: 100%;
+  height: auto;
   margin-bottom: 12px;
 }
 
 @keyframes food-fall {
-  from { transform: translateY(-50%); }
-  to   { transform: translateY(0); }
+  from { transform: translate3d(0, -50%, 0); }
+  to   { transform: translate3d(0, 0, 0); }
 }
+
+/* assets/js/kitchen.js moves the photos when JavaScript runs; the CSS animation
+   above is only a fallback without it. */
+.js-food .food-track { animation: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .food-track { animation: none; }
