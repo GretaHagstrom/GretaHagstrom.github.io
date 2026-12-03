@@ -1,0 +1,112 @@
+%------------------------
+% LaTeX-CV-mall för COS Northeastern University-fakultet
+% Författare: Zoe Kearney
+
+% Formatering: https://www.overleaf.com/latex/templates/coles-resume-template/qhpynjcvjpcj
+
+% Följer: Mall för meritportföljdokument, Office of the Provost, Northeastern; version 1 juli 2025 (https://provost.northeastern.edu/faculty-affairs/). 
+
+% Ansvarsfriskrivning: Denna mall är avsedd att komplettera Northeastern Universitys riktlinjer för meritportfölj vid tillsvidareanställning och befordran, samt ämnesspecifika CV-standarder.
+
+% Licens: LaTeX Project Public License 1.3c
+%------------------------
+
+% Dokumentklass och teckenstorlek
+\documentclass[a4paper,9pt]{extarticle}
+
+% Paket
+\usepackage[utf8]{inputenc} % För inmatningskodning
+\usepackage{geometry} % För sidmarginaler
+\geometry{a4paper, margin=1in} % Ställ in pappersstorlek och marginaler
+\usepackage{titlesec} % För formatering av rubriker
+\usepackage{enumitem} % För punktlistor
+\usepackage{hyperref} % För hyperlänkar
+\usepackage{lipsum} % För utfyllnadstext
+\usepackage{changepage} % För indrag
+
+% Formatering
+\setlist{noitemsep} % Tar bort mellanrum mellan punkter
+\titleformat{\section}{\large\bfseries}{\thesection}{1em}{}[\titlerule] % Format för sektionsrubriker
+\titlespacing*{\section}{0pt}{\baselineskip}{\baselineskip} % Avstånd för sektionsrubriker
+\newenvironment{subs} % Indrag
+  {\adjustwidth{2em}{0pt}}
+  {\endadjustwidth}
+
+%-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------
+% Börja dokument
+\begin{document}
+
+% Inaktivera sidnummer
+\pagestyle{empty}
+
+% Sidhuvud
+\begin{center}
+    \textbf{\Large Greta Hagström }\\[3pt] % Namn
+    Göteborg, Sverige | \href{mailto:gretahagstrom@gmail.com}{gretahagstrom@gmail.com} | +46 723580843 % Kontaktuppgifter
+\end{center}
+
+%------------------------
+% Sektion för utbildning och anställning
+\section*{Education}
+    \noindent
+    \textbf{Global Systems Engineering, Bachelor} \\
+    Chalmers tekniska högskola, Göteborg \\ 
+    \textit{September 2024 – Ongoing} \\
+
+    \noindent
+    \textit{Relevant Courses}\\
+    \textbf{Python}: Completed courses such as \textit{Computational tools}, \textit{Fundamentals of program development}, \textit{Introduction to data science and AI} as well as the summer course \textit{Applied Programming with Python} at Högskolan Kristanstad. Currently studying \textit{Data structures and Algorithms} and enrolled for \textit{Applied Machine Learning} next semester.\\
+
+    \noindent
+    \textbf{Mathematics and Physics}: Completed courses in \textit{Single variable calculus}, \textit{Multivariable analysis}, \textit{Statistics}, \textit{Linear Algebra} and currently studying \textit{Differential equations}. Completed physics courses such as \textit{Thermodynamics}, \textit{Mechanics}, \textit{Electromagnetic fields and waves} and \textit{Quantum Mechanics}. 
+    
+
+ \section*{Work experience}
+
+\noindent
+    \textbf{Store Assistant} \\
+    Lidl, Kalmar, Sweden \\
+    \textit{May 2024 – August 2024, June 2025 – August 2025} \\
+    A fast-paced job where teamwork was essential. Handled multiple tasks simultaneously, ranging from restocking shelves to working at the checkout, while maintaining a focus on quality and excellent customer service. \\
+    
+    \noindent
+    \textbf{Customer Service Representative} \\
+    Nordic Nest, Kalmar, Sweden\\
+    \textit{November 2023 – December 2023}\\ 
+    Supported customers across Europe by resolving delivery issues and managing communication with transport companies. \\
+    
+    \noindent
+    \textbf{Hotel Representative} \\
+    TUI Lakes \& Mountains, Garda, Italy \\
+    \textit{July 2023 – September 2023}\\ 
+    Responsible for TUI's customers at three hotels. I handled airport transfers, gave welcome speeches and assisted customers with their questions and problems. \\
+    
+    \noindent
+    \textbf{Store Assistant} \\
+    Som Nytt, Kalmar, Sweden \\
+    \textit{June 2022 – July 2023, August 2026} \\
+    
+    \noindent
+    \textbf{Restaurant Assistant} \\
+    Min Sallad, Kalmar, Sweden\\
+    \textit{April 2021 – November 2021}\\ 
+    
+    \section*{Additional Work Experience}
+    \noindent
+    \textbf{Vice President and Beverage Manager, KNEKT PR Committee} \\
+    Chalmers University of Technology, Gothenburg, Sweden \\
+    \textit{January 2025 – December 2025} \\
+    Organised events such as pub crawls and other student activities. Responsible for planning and managing all beverage purchases, in accordance with rules and guidelines. The role involved strong collaboration and teamwork. \\
+    
+    \section*{References}
+    \noindent
+    \textbf{References available upon request.} \\
+
+
+
+
+% Slut på dokument
+\end{document}
+%-------------------------------------------------------------------------------
+%-------------------------------------------------------------------------------

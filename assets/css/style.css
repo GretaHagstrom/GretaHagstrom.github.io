@@ -1,0 +1,252 @@
+:root {
+  --paper: #faf7f0;
+  --ink: #2b2b2b;
+  --font: "Times New Roman", Times, serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 1.5rem 1rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+a { color: inherit; }
+
+/* ---------- Start page ---------- */
+
+.stage {
+  position: relative;
+  width: min(100%, 640px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+}
+
+.greta {
+  position: absolute;
+  bottom: 0;
+  left: 5%;
+  width: 90%;
+}
+
+/* Each item sets --x, --y (its centre, in % of the stage) and --tilt. */
+.item {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 22%;
+  transform: translate(-50%, -50%) rotate(var(--tilt, 0deg));
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.item img { display: block; width: 100%; }
+
+.item span {
+  font-family: var(--font);
+  font-size: clamp(1.1rem, 4vw, 1.6rem);
+  font-weight: bold;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+/* Label appears on hover/focus; always shown on touch screens (no hover). */
+.item:hover span,
+.item:focus-visible span { opacity: 1; }
+
+@media (hover: none) {
+  .item span { opacity: 1; }
+}
+
+.item:hover,
+.item:focus-visible {
+  transform: translate(-50%, -50%) rotate(0deg) scale(1.1);
+}
+
+.item:focus-visible {
+  outline: 2px dashed var(--ink);
+  outline-offset: 6px;
+  border-radius: 8px;
+}
+
+/* ---------- Sub-pages ---------- */
+
+.page {
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.back {
+  font-family: var(--font);
+  font-size: 1.4rem;
+  text-decoration: none;
+}
+
+.back:hover { text-decoration: underline; }
+
+h1 {
+  font-family: var(--font);
+  font-size: 3rem;
+  margin: 0.5rem 0 1rem;
+}
+
+/* ---------- Documents (CV, courses): serious body, doodly frame ---------- */
+
+.doc {
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.doc p { margin: 0 0 0.75rem; }
+
+.cv-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.cv-head p { margin: 0; }
+
+.cv-name {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+
+
+.doc h2 {
+  margin: 2rem 0 1rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid rgb(43 43 43 / 0.25);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.doc h4 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* Entry: title left, date right; wraps under on narrow screens. */
+.entry {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.entry h3 {
+  flex: 1 1 18rem;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.entry .when {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+.entry > p:not(.when) { flex-basis: 100%; }
+
+.entry .where {
+  margin-bottom: 0.25rem;
+  font-style: italic;
+}
+
+.ongoing {
+  padding: 0.05rem 0.45rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+/* ---------- My kitchen ---------- */
+
+.food-rain {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  gap: 12px;
+  padding: 0 12px;
+  overflow: hidden;
+}
+
+.food-col { flex: 1; min-width: 0; }
+
+/* The track holds its photos several times over. Moving it down by exactly half
+   its height lands on an identical frame, so the loop restarts invisibly. */
+.food-track { animation: food-fall 160s linear infinite; }
+
+/* Stagger the columns so photos don't line up in rows. */
+.food-col:nth-child(2) .food-track { animation-delay: -40s; }
+.food-col:nth-child(3) .food-track { animation-delay: -100s; }
+.food-col:nth-child(4) .food-track { animation-delay: -20s; }
+
+/* margin (not gap) keeps every photo+space the same size, so the halfway point is exact */
+.food-track img {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+@keyframes food-fall {
+  from { transform: translateY(-50%); }
+  to   { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .food-track { animation: none; }
+}
+
+.kitchen-box {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(calc(100% - 2rem), 24rem);
+  padding: 1.25rem 1.5rem;
+  background: #fff;
+  border: 2px solid var(--ink);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
+  text-align: center;
+}
+
+.kitchen-box h1 { margin: 0 0 0.5rem; }
+.kitchen-box p { margin: 0; }
+
+.back-floating {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.2rem 0.8rem;
+  background: #fff;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.15);
+}
+
+/* ---------- Start page intro text ---------- */
+
+.intro {
+  max-width: 32rem;
+  margin: 1.5rem auto 0;
+  text-align: center;
+  font-size: 1.25rem;
+}
